@@ -9,12 +9,12 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: "8.9" }
       - run: |
+          cd SaudiAmbient
           set -o pipefail
-          gradle assembleDebug 2>&1 | tee log.txt
+          bash gradlew assembleDebug 2>&1 | tee ../log.txt
       - name: SHOW ERRORS
         if: failure()
         run: grep -E -A8 "^e:|What went wrong" log.txt | head -60
       - uses: actions/upload-artifact@v4
-        with: { name: app-apk, path: app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: saudi-ambient-apk, path: SaudiAmbient/app/build/outputs/apk/debug/app-debug.apk }
